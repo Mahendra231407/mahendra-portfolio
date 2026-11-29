@@ -36,7 +36,7 @@ import "./App.css";
 
 /* Optional: put your resume PDF in the /public folder (e.g. public/resume.pdf)
    and set this to "/resume.pdf". While empty, the Resume button is hidden. */
-const RESUME_URL = "";
+const RESUME_URL = "/resume.pdf";
 
 const ROLES = ["Aspiring Software Engineer", "Python Developer", "Cyber Security Enthusiast"];
 
