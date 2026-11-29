@@ -1,16 +1,49 @@
-# React + Vite
+# Mahendra Babu Meesala | Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Welcome to my personal portfolio repository!
 
-Currently, two official plugins are available:
+I am a Computer Science and Engineering undergraduate and aspiring Software Engineer interested in Python development, Artificial Intelligence, Machine Learning, and Generative AI.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## About Me
 
-## React Compiler
+I enjoy building practical software solutions, exploring emerging technologies, and solving real-world engineering problems.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technical Skills
 
-## Expanding the Oxlint configuration
+- **Programming:** Python, Bash (Basic)
+- **Frameworks & Libraries:** Flask, XGBoost, scikit-learn
+- **AI & API Integration:** Generative AI, Google Gemini API, REST APIs, Prompt Engineering
+- **Web Technologies:** HTML, CSS
+- **Tools:** Git, GitHub, Linux
+- **Networking:** TCP/IP, DNS, HTTP/HTTPS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Featured Projects
+
+### 1. AI-Based Phishing-Aware Network Firewall
+An ML-based phishing detection system using XGBoost, URL feature extraction, VirusTotal threat intelligence, and DNS processing.
+
+### 2. Document2Query – AI-Powered Document Q&A System
+A document-based question-answering application powered by Python and Google Gemini API.
+
+## Internship
+
+**Google Cloud Generative AI Virtual Intern**  
+SmartBridge Educational Services Pvt. Ltd. (in collaboration with APSCHE)  
+June 2026 – August 2026
+
+## Education
+
+**B.Tech – Computer Science and Engineering**  
+Ramachandra College of Engineering, Eluru  
+Expected Graduation: 2027
+
+## Connect With Me
+
+- **Email:** meesalamahendra1@gmail.com
+- **LinkedIn:** https://linkedin.com/in/mahendra-babu-meesala-0b91112a8
+- **GitHub:** https://github.com/Mahendra231407
+- **Portfolio:** https://mahendra-portfolio-mahendra231407s-projects.vercel.app/
+
+---
+
+Thanks for visiting my repository!
