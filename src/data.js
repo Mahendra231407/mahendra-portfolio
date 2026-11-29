@@ -52,12 +52,12 @@ export const projects = [
   {
     title: "Document2Query – AI-Powered Document Q&A System",
     description:
-      "A document-based question-answering application that extracts relevant information from uploaded documents to answer user queries.",
+      "A document Q&A app that lets you upload files and ask questions about their content. It finds the relevant parts and answers using Google Gemini.",
     tech: ["Python", "Google Gemini API", "Generative AI", "Text Processing"],
     points: [
-      "Developed a document-based question-answering application that extracts relevant information from uploaded documents.",
-      "Integrated Google Gemini API to generate context-aware responses based on document content.",
-      "Implemented document text extraction, chunking, prompt engineering, and API request-response handling.",
+      "Built a document-based question-answering app that reads uploaded files and answers questions about them.",
+      "Connected Google Gemini API to generate answers based on the document content.",
+      "Handled text extraction, chunking, prompt design, and the API request-response flow.",
     ],
     github: "",
     demo: "",
