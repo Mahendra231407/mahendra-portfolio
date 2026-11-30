@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, useScroll } from "motion/react";
+import { motion } from "motion/react";
 import {
   Mail,
   Phone,
@@ -95,27 +95,13 @@ function useTyping(words, typeSpeed = 70, deleteSpeed = 35, pause = 1500) {
   return reduce ? words[0] : text;
 }
 
-/* ---------- Scroll Progress Bar ---------- */
-function ScrollProgress() {
-  const [ref, { scrollProgressY }] = useScroll();
-  return (
-    <motion.div
-      ref={ref}
-      className="scroll-progress"
-      initial={false}
-      animate={{ width: `${scrollProgressY * 100}%` }}
-      style={{ transition: { duration: 0.1, ease: "linear" } }}
-    />
-  );
-}
-
 /* ---------- Reveal Wrapper (scroll-triggered section reveal) ---------- */
 function Reveal({ children, className = "", once = true }) {
   return (
     <motion.div
       className={`reveal-wrapper ${className}`}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 1 }}
+      whileInView={{ y: [0, -10, 0] }}
       viewport={{ once, amount: 0.15 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
@@ -303,8 +289,8 @@ function Section({ id, title, intro, alt, children }) {
       id={id}
       className={`section ${alt ? "section-alt" : ""}`}
       aria-labelledby={`${id}-title`}
-      whileInView={{ opacity: 1, y: 0 }}
-      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ y: [0, -12, 0] }}
+      initial={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
@@ -324,14 +310,14 @@ function About() {
   return (
     <Section id="about" title="Know who I am" intro="A computer science student focused on building dependable software.">
       <div className="about-grid">
-        <motion.div className="about-text" whileInView={{ opacity: 1, x: 0 }} initial={{ opacity: 0, x: -20 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6 }}>
+        <motion.div className="about-text" whileInView={{ y: [0, -12, 0] }} initial={{ opacity: 1 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6 }}>
           <p>{profile.summary}</p>
           <p>
             I am especially interested in software engineering, AI and machine learning, Generative AI and
             LLM applications, and solving real-world engineering problems.
           </p>
         </motion.div>
-        <motion.aside className="facts-card" aria-label="Quick facts" whileInView={{ opacity: 1, x: 0 }} initial={{ opacity: 0, x: 20 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6, delay: 0.15 }}>
+        <motion.aside className="facts-card" aria-label="Quick facts" whileInView={{ y: [0, -12, 0] }} initial={{ opacity: 1 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6, delay: 0.15 }}>
           <h3>At a glance</h3>
           <ul>
             <li>
@@ -373,8 +359,8 @@ function Skills() {
             <motion.div
               className="skill-card"
               key={group.title}
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ y: [0, -12, 0] }}
+              initial={{ opacity: 1 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: 0.08 * skills.indexOf(group), ease: "easeOut" }}
             >
@@ -387,8 +373,8 @@ function Skills() {
                   <motion.span
                     key={s}
                     className="tag"
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ scale: [1, 1.05, 1] }}
+                    initial={{ opacity: 1 }}
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.3, delay: 0.1 * group.items.indexOf(s), ease: "easeOut" }}
                   >
@@ -413,8 +399,8 @@ function Projects() {
           <motion.article
             className="project-card"
             key={p.title}
-            whileInView={{ opacity: 1, y: 0 }}
-            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ y: [0, -12, 0] }}
+            initial={{ opacity: 1 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.5, delay: 0.1 * projects.indexOf(p), ease: "easeOut" }}
             whileHover={{ y: -6, scale: 1.01 }}
@@ -460,7 +446,7 @@ function Experience() {
   return (
     <Section id="experience" title="Internship experience" intro="Hands-on exposure to Generative AI." alt>
       <motion.div className="timeline">
-        <motion.div className="timeline-item" whileInView={{ opacity: 1, x: 0 }} initial={{ opacity: 0, x: -30 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6 }}>
+        <motion.div className="timeline-item" whileInView={{ y: [0, -12, 0] }} initial={{ opacity: 1 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6 }}>
           <span className="timeline-dot" aria-hidden="true" />
           <motion.div className="exp-card" whileTap={{ scale: 0.98 }}>
             <div className="exp-head">
@@ -494,8 +480,8 @@ function Achievements() {
           <motion.article
             className="ach-card"
             key={a.title}
-            whileInView={{ opacity: 1, y: 0 }}
-            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ y: [0, -12, 0] }}
+            initial={{ opacity: 1 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.5, delay: 0.1 * achievements.indexOf(a), ease: "easeOut" }}
             whileHover={{ y: -4 }}
@@ -520,8 +506,8 @@ function Certifications() {
           <motion.div
             className="cert-card"
             key={c.title}
-            whileInView={{ opacity: 1, y: 0 }}
-            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ y: [0, -12, 0] }}
+            initial={{ opacity: 1 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.5, delay: 0.1 * certifications.indexOf(c), ease: "easeOut" }}
             whileHover={{ y: -4 }}
@@ -547,8 +533,8 @@ function Education() {
           <motion.div
             className="timeline-item"
             key={e.degree}
-            whileInView={{ opacity: 1, x: 0 }}
-            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ y: [0, -12, 0] }}
+            initial={{ opacity: 1 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.6, delay: 0.12 * education.indexOf(e), ease: "easeOut" }}
           >
@@ -581,7 +567,7 @@ function Contact() {
   return (
     <Section id="contact" title="Get in touch" intro="Open to software engineering opportunities and conversations." alt>
       <div className="contact-grid">
-        <motion.ul className="contact-list" whileInView={{ opacity: 1, x: 0 }} initial={{ opacity: 0, x: -20 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6 }}>
+        <motion.ul className="contact-list" whileInView={{ y: [0, -12, 0] }} initial={{ opacity: 1 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6 }}>
           <li>
             <Mail size={18} /> <a href={`mailto:${profile.email}`}>{profile.email}</a>
           </li>
@@ -604,7 +590,7 @@ function Contact() {
             </a>
           </li>
         </motion.ul>
-        <motion.form className="contact-form" onSubmit={onSubmit} whileInView={{ opacity: 1, x: 0 }} initial={{ opacity: 0, x: 20 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6, delay: 0.15 }}>
+        <motion.form className="contact-form" onSubmit={onSubmit} whileInView={{ y: [0, -12, 0] }} initial={{ opacity: 1 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6, delay: 0.15 }}>
           <label htmlFor="name">Your name</label>
           <input id="name" name="name" type="text" required value={form.name} onChange={onChange} />
           <label htmlFor="email">Your email</label>
@@ -624,7 +610,7 @@ function Contact() {
 /* ---------- Footer ---------- */
 function Footer() {
   return (
-    <motion.footer className="footer" whileInView={{ opacity: 1, y: 0 }} initial={{ opacity: 0, y: 20 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.6 }}>
+    <motion.footer className="footer" whileInView={{ y: [0, -12, 0] }} initial={{ opacity: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.6 }}>
       <div className="container footer-grid">
         <div>
           <p className="footer-name">{profile.name}</p>
@@ -659,7 +645,6 @@ function Footer() {
 export default function App() {
   return (
     <>
-      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />
