@@ -779,11 +779,7 @@
   .ach-grid,
   .project-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
-  }
-  .project-grid,
-  .ach-grid {
-    gap: 24px;
+    gap: 20px;
   }
   .hero-visual {
     order: -1;
