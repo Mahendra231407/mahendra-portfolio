@@ -762,3 +762,129 @@
     display: none;
   }
 }
+
+/* ---------- Animations ---------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-wrapper {
+  display: contents;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.active {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Stagger delays for grid items */
+.skill-card:nth-child(1) { transition-delay: 80ms; }
+.skill-card:nth-child(2) { transition-delay: 160ms; }
+.skill-card:nth-child(3) { transition-delay: 240ms; }
+.skill-card:nth-child(4) { transition-delay: 320ms; }
+.skill-card:nth-child(5) { transition-delay: 400ms; }
+.skill-card:nth-child(6) { transition-delay: 480ms; }
+
+.project-card:nth-child(1) { transition-delay: 80ms; }
+.project-card:nth-child(2) { transition-delay: 180ms; }
+
+.ach-card:nth-child(1) { transition-delay: 80ms; }
+.ach-card:nth-child(2) { transition-delay: 180ms; }
+
+.cert-card:nth-child(1) { transition-delay: 80ms; }
+.cert-card:nth-child(2) { transition-delay: 160ms; }
+.cert-card:nth-child(3) { transition-delay: 240ms; }
+
+.timeline-item:nth-child(1) { transition-delay: 80ms; }
+.timeline-item:nth-child(2) { transition-delay: 180ms; }
+.timeline-item:nth-child(3) { transition-delay: 280ms; }
+
+/* Hero entrance */
+.hero {
+  animation: heroEntrance 0.8s ease both;
+}
+
+/* Enhanced card hover lifts */
+.skill-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(20, 40, 75, 0.08);
+}
+
+.project-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(20, 40, 75, 0.1);
+}
+
+.exp-card,
+.edu-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.exp-card:hover,
+.edu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(20, 40, 75, 0.08);
+}
+
+.ach-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ach-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(20, 40, 75, 0.08);
+}
+
+.cert-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(20, 40, 75, 0.08);
+}

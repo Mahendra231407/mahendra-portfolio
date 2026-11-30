@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Mail,
   Phone,
@@ -94,15 +94,50 @@ function useTyping(words, typeSpeed = 70, deleteSpeed = 35, pause = 1500) {
   return reduce ? words[0] : text;
 }
 
-function Section({ id, title, intro, alt, children }) {
+function Reveal({ children, delay = 0, className = "" }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className={`reveal ${visible ? "active" : ""} ${className}`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function Section({ id, title, intro, alt, children, reveal = true, stagger }) {
   return (
     <section id={id} className={`section ${alt ? "section-alt" : ""}`} aria-labelledby={`${id}-title`}>
       <div className="container">
-        <header className="section-head">
+        <header className="section-head reveal" style={{ transitionDelay: "100ms" }}>
           <h2 id={`${id}-title`}>{title}</h2>
           {intro && <p>{intro}</p>}
         </header>
-        {children}
+        {reveal ? (
+          <Reveal delay={stagger || 0} className="reveal-wrapper">
+            {children}
+          </Reveal>
+        ) : (
+          children
+        )}
       </div>
     </section>
   );
