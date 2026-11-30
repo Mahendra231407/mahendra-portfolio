@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import {
   Mail,
@@ -280,6 +280,70 @@ function Hero() {
       </div>
     </motion.section>
   );
+}
+
+/* ---------- Cursor Sparkle Trail ---------- */
+function CursorSparkle() {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+    const prefersReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isTouch = window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(hover: none)").matches;
+
+    if (!isFinePointer || isTouch || prefersReduce) return;
+
+    const container = containerRef.current;
+    if (!container) return;
+
+    let lastTime = 0;
+    const colors = ["#ffffff", "#e8f0fb", "#d1e3f5", "#c9d6e8", "#ffffff"];
+    const sizeRange = [3, 5, 7];
+
+    const createSparkle = (clientX, clientY) => {
+      const now = performance.now();
+      if (now - lastTime < 45) return;
+      lastTime = now;
+
+      const rect = container.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      const sparkle = document.createElement("div");
+      sparkle.className = "sparkle";
+
+      const isStar = Math.random() < 0.18;
+      const size = sizeRange[Math.floor(Math.random() * sizeRange.length)];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const driftX = (Math.random() - 0.5) * 20;
+      const driftY = -20 - Math.random() * 20;
+
+      sparkle.style.left = `${x}px`;
+      sparkle.style.top = `${y}px`;
+      sparkle.style.width = `${size}px`;
+      sparkle.style.height = `${size}px`;
+      sparkle.style.background = color;
+      sparkle.style.setProperty("--drift-x", `${driftX}px`);
+      sparkle.style.setProperty("--drift-y", `${driftY}px`);
+
+      if (isStar) {
+        sparkle.style.clipPath = "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)";
+      }
+
+      container.appendChild(sparkle);
+
+      const onAnimationEnd = () => {
+        sparkle.remove();
+        sparkle.removeEventListener("animationend", onAnimationEnd);
+      };
+      sparkle.addEventListener("animationend", onAnimationEnd);
+    };
+
+    container.addEventListener("mousemove", createSparkle);
+    return () => container.removeEventListener("mousemove", createSparkle);
+  }, []);
+
+  return <div ref={containerRef} className="sparkle-container" />;
 }
 
 /* ---------- Sections ---------- */
@@ -688,6 +752,7 @@ export default function App() {
   return (
     <>
       <Navbar />
+      <CursorSparkle />
       <main>
         <Hero />
         <About />
