@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
+import { motion, useMotionValue, useSpring } from "motion/react";
 import {
   Mail,
   Phone,
@@ -390,21 +390,63 @@ function Skills() {
   );
 }
 
+/* ---------- Tilt Card (3D cursor tilt + specular highlight) ---------- */
+function TiltCard({ children, className }) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const springX = useSpring(x, { stiffness: 220, damping: 28 });
+  const springY = useSpring(y, { stiffness: 220, damping: 28 });
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const cx = e.clientX - rect.left;
+    const cy = e.clientY - rect.top;
+    const halfW = rect.width / 2;
+    const halfH = rect.height / 2;
+    const rotateY = ((cx - halfW) / halfW) * 7;
+    const rotateX = ((cy - halfH) / halfH) * -7;
+    x.set(rotateY);
+    y.set(rotateX);
+    e.currentTarget.style.setProperty("--mx", `${(cx / rect.width) * 100}%`);
+    e.currentTarget.style.setProperty("--my", `${(cy / rect.height) * 100}%`);
+  };
+
+  const handleMouseLeave = (e) => {
+    x.set(0);
+    y.set(0);
+    e.currentTarget.style.setProperty("--mx", "50%");
+    e.currentTarget.style.setProperty("--my", "50%");
+  };
+
+  return (
+    <motion.div
+      className={className}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        transform: `rotateX(${springY}deg) rotateY(${springX}deg)`,
+        transition: "transform 300ms ease-out",
+      }}
+    >
+      <div className="tilt-highlight" />
+      {children}
+    </motion.div>
+  );
+}
+
 /* ---------- Projects ---------- */
 function Projects() {
   return (
     <Section id="projects" title="Projects" intro="Selected technical work.">
       <motion.div className="project-grid">
         {projects.map((p) => (
-          <motion.article
-            className="project-card"
+          <TiltCard
             key={p.title}
+            className="project-card"
             whileInView={{ y: [0, -12, 0] }}
             initial={{ opacity: 1 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.5, delay: 0.1 * projects.indexOf(p), ease: "easeOut" }}
-            whileHover={{ y: -6, scale: 1.01 }}
-            whileTap={{ scale: 0.98 }}
           >
             <h3>{p.title}</h3>
             <p className="project-desc">{p.description}</p>
@@ -434,7 +476,7 @@ function Projects() {
                 </div>
               )}
             </div>
-          </motion.article>
+          </TiltCard>
         ))}
       </motion.div>
     </Section>

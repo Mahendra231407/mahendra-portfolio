@@ -360,6 +360,8 @@
   gap: 24px;
 }
 .project-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   background: var(--surface);
@@ -368,7 +370,27 @@
   border-radius: 4px;
   padding: 32px;
   box-shadow: var(--shadow);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.tilt-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    600px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(74, 106, 148, 0.12),
+    transparent 40%
+  );
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+.project-card > * {
+  position: relative;
+  z-index: 2;
 }
 .project-card:hover {
   transform: translateY(-6px);
