@@ -388,7 +388,7 @@
   mix-blend-mode: overlay;
 }
 
-.project-card > * {
+.project-card > *:not(.tilt-highlight) {
   position: relative;
   z-index: 2;
 }
