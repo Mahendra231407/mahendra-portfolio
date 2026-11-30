@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { motion, useScroll } from "motion/react";
 import {
   Mail,
   Phone,
@@ -38,7 +39,7 @@ import "./App.css";
    and set this to "/resume.pdf". While empty, the Resume button is hidden. */
 const RESUME_URL = "/resume.pdf";
 
-const ROLES = ["Aspiring Software Engineer", "Python Developer", "Cyber Security Enthusiast"];
+const ROLES = ["Aspiring Software Engineer", "Python Developer", "AI/ML Enthusiast"];
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -94,57 +95,33 @@ function useTyping(words, typeSpeed = 70, deleteSpeed = 35, pause = 1500) {
   return reduce ? words[0] : text;
 }
 
-function Reveal({ children, delay = 0, className = "" }) {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
+/* ---------- Scroll Progress Bar ---------- */
+function ScrollProgress() {
+  const [ref, { scrollProgressY }] = useScroll();
   return (
-    <div
+    <motion.div
       ref={ref}
-      className={`reveal ${visible ? "active" : ""} ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
+      className="scroll-progress"
+      initial={false}
+      animate={{ width: `${scrollProgressY * 100}%` }}
+      style={{ transition: { duration: 0.1, ease: "linear" } }}
+    />
+  );
+}
+
+/* ---------- Reveal Wrapper (scroll-triggered section reveal) ---------- */
+function Reveal({ children, className = "", once = true }) {
+  return (
+    <motion.div
+      className={`reveal-wrapper ${className}`}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
     >
       {children}
-    </div>
+    </motion.div>
   );
-}
-
-function Section({ id, title, intro, alt, children, reveal = true, stagger }) {
-  return (
-    <section id={id} className={`section ${alt ? "section-alt" : ""}`} aria-labelledby={`${id}-title`}>
-      <div className="container">
-        <header className="section-head reveal" style={{ transitionDelay: "100ms" }}>
-          <h2 id={`${id}-title`}>{title}</h2>
-          {intro && <p>{intro}</p>}
-        </header>
-        {reveal ? (
-          <Reveal delay={stagger || 0} className="reveal-wrapper">
-            {children}
-          </Reveal>
-        ) : (
-          children
-        )}
-      </div>
-    </section>
-  );
-}
-
-function Tag({ children }) {
-  return <span className="tag">{children}</span>;
 }
 
 /* ---------- Navbar ---------- */
@@ -174,7 +151,12 @@ function Navbar() {
   }, []);
 
   return (
-    <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
+    <motion.header
+      initial={{ y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className={`navbar ${scrolled ? "scrolled" : ""}`}
+    >
       <div className="container nav-inner">
         <a href="#home" className="brand" aria-label="Go to top">
           <span className="brand-mark">MB</span>
@@ -182,15 +164,18 @@ function Navbar() {
         </a>
         <nav aria-label="Primary" className={`nav-links ${open ? "open" : ""}`}>
           {nav.map(([id, label]) => (
-            <a
+            <motion.a
               key={id}
               href={`#${id}`}
               className={active === id ? "active" : ""}
               aria-current={active === id ? "true" : undefined}
               onClick={() => setOpen(false)}
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.2 }}
             >
               {label}
-            </a>
+            </motion.a>
           ))}
         </nav>
         <button
@@ -198,11 +183,12 @@ function Navbar() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
+          whileTap={{ scale: 0.95 }}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
-    </header>
+    </motion.header>
   );
 }
 
@@ -210,70 +196,142 @@ function Navbar() {
 function Hero() {
   const typed = useTyping(ROLES);
   return (
-    <section id="home" className="hero">
+    <motion.section
+      id="home"
+      className="hero"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6 }}
+    >
       <div className="container hero-grid">
-        <div className="hero-text">
-          <p className="hero-hello">Hello, my name is</p>
-          <h1>{profile.name}</h1>
-          <p className="hero-typing" aria-label={profile.headline}>
+        <motion.div
+          className="hero-text"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        >
+          <motion.p
+            className="hero-hello"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+          >
+            Hello, my name is
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+          >
+            {profile.name}
+          </motion.h1>
+          <motion.p
+            className="hero-typing"
+            aria-label={profile.headline}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
+          >
             I am an&nbsp;<span className="typed">{typed}</span>
-            <span className="caret" aria-hidden="true" />
-          </p>
-          <p className="hero-intro">
+          </motion.p>
+          <motion.p
+            className="hero-intro"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.45, ease: "easeOut" }}
+          >
             I build Python applications, machine learning security tools and LLM-powered solutions, and I
             enjoy turning real-world engineering problems into dependable software.
-          </p>
-          <div className="hero-actions">
-            <a href="#projects" className="btn btn-primary">
+          </motion.p>
+          <motion.div
+            className="hero-actions"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.55, ease: "easeOut" }}
+          >
+            <a href="#projects" className="btn btn-primary" whileTap={{ scale: 0.95 }}>
               View My Projects <ArrowRight size={16} />
             </a>
-            <a href="#contact" className="btn btn-secondary">
+            <a href="#contact" className="btn btn-secondary" whileTap={{ scale: 0.95 }}>
               Contact Me
             </a>
             {RESUME_URL && (
-              <a href={RESUME_URL} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              <a href={RESUME_URL} className="btn btn-secondary" target="_blank" rel="noopener noreferrer" whileTap={{ scale: 0.95 }}>
                 <FileText size={16} /> Resume
               </a>
             )}
-          </div>
-          <div className="hero-social">
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+          </motion.div>
+          <motion.div
+            className="hero-social"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.65, ease: "easeOut" }}
+          >
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" whileTap={{ scale: 0.92 }}>
               <LinkedInIcon size={20} />
             </a>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" whileTap={{ scale: 0.92 }}>
               <GitHubIcon size={20} />
             </a>
-            <a href={`mailto:${profile.email}`} aria-label="Send an email">
+            <a href={`mailto:${profile.email}`} aria-label="Send an email" whileTap={{ scale: 0.92 }}>
               <Mail size={20} />
             </a>
             <span className="loc">
               <MapPin size={16} /> {profile.location}
             </span>
-          </div>
-        </div>
-        <div className="hero-visual">
+          </motion.div>
+        </motion.div>
+        <motion.div
+          className="hero-visual"
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7, delay: 0.5, ease: "easeOut" }}
+        >
           <div className="portrait-frame">
             <img src={profilePic} alt={`Portrait of ${profile.name}`} />
           </div>
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }
 
 /* ---------- Sections ---------- */
+function Section({ id, title, intro, alt, children }) {
+  return (
+    <motion.section
+      id={id}
+      className={`section ${alt ? "section-alt" : ""}`}
+      aria-labelledby={`${id}-title`}
+      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 20 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
+      <div className="container">
+        <Reveal className="section-head">
+          <h2 id={`${id}-title`}>{title}</h2>
+          {intro && <p>{intro}</p>}
+        </Reveal>
+        <Reveal>{children}</Reveal>
+      </div>
+    </motion.section>
+  );
+}
+
+/* ---------- About ---------- */
 function About() {
   return (
     <Section id="about" title="Know who I am" intro="A computer science student focused on building dependable software.">
       <div className="about-grid">
-        <div className="about-text">
+        <motion.div className="about-text" whileInView={{ opacity: 1, x: 0 }} initial={{ opacity: 0, x: -20 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6 }}>
           <p>{profile.summary}</p>
           <p>
             I am especially interested in software engineering, AI and machine learning, Generative AI and
             LLM applications, and solving real-world engineering problems.
           </p>
-        </div>
-        <aside className="facts-card" aria-label="Quick facts">
+        </motion.div>
+        <motion.aside className="facts-card" aria-label="Quick facts" whileInView={{ opacity: 1, x: 0 }} initial={{ opacity: 0, x: 20 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6, delay: 0.15 }}>
           <h3>At a glance</h3>
           <ul>
             <li>
@@ -298,43 +356,70 @@ function About() {
               </span>
             </li>
           </ul>
-        </aside>
+        </motion.aside>
       </div>
     </Section>
   );
 }
 
+/* ---------- Skills ---------- */
 function Skills() {
   return (
     <Section id="skills" title="Technical skills" intro="The languages, tools and concepts I work with." alt>
-      <div className="skills-grid">
+      <motion.div className="skills-grid">
         {skills.map((group) => {
           const Icon = skillIcons[group.title] || Code2;
           return (
-            <div className="skill-card" key={group.title}>
+            <motion.div
+              className="skill-card"
+              key={group.title}
+              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: 0.08 * skills.indexOf(group), ease: "easeOut" }}
+            >
               <div className="skill-icon">
                 <Icon size={22} />
               </div>
               <h3>{group.title}</h3>
               <div className="tag-row">
                 {group.items.map((s) => (
-                  <Tag key={s}>{s}</Tag>
+                  <motion.span
+                    key={s}
+                    className="tag"
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.3, delay: 0.1 * group.items.indexOf(s), ease: "easeOut" }}
+                  >
+                    {s}
+                  </motion.span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           );
         })}
-      </div>
+      </motion.div>
     </Section>
   );
 }
 
+/* ---------- Projects ---------- */
 function Projects() {
   return (
     <Section id="projects" title="Projects" intro="Selected technical work.">
-      <div className="project-grid">
+      <motion.div className="project-grid">
         {projects.map((p) => (
-          <article className="project-card" key={p.title}>
+          <motion.article
+            className="project-card"
+            key={p.title}
+            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.1 * projects.indexOf(p), ease: "easeOut" }}
+            whileHover={{ y: -6, scale: 1.01 }}
+            whileTap={{ scale: 0.98 }}
+          >
             <h3>{p.title}</h3>
             <p className="project-desc">{p.description}</p>
             <ul className="check-list">
@@ -345,38 +430,39 @@ function Projects() {
             <div className="project-foot">
               <div className="tag-row">
                 {p.tech.map((t) => (
-                  <Tag key={t}>{t}</Tag>
+                  <motion.span key={t} className="tag" whileHover={{ scale: 1.05 }}>{t}</motion.span>
                 ))}
               </div>
               {(p.github || p.demo) && (
                 <div className="project-links">
                   {p.github && (
-                    <a className="btn btn-secondary btn-sm" href={p.github} target="_blank" rel="noopener noreferrer">
+                    <a className="btn btn-secondary btn-sm" href={p.github} target="_blank" rel="noopener noreferrer" whileTap={{ scale: 0.95 }}>
                       <GitHubIcon size={15} /> Code
                     </a>
                   )}
                   {p.demo && (
-                    <a className="btn btn-primary btn-sm" href={p.demo} target="_blank" rel="noopener noreferrer">
+                    <a className="btn btn-primary btn-sm" href={p.demo} target="_blank" rel="noopener noreferrer" whileTap={{ scale: 0.95 }}>
                       <ExternalLink size={15} /> Live demo
                     </a>
                   )}
                 </div>
               )}
             </div>
-          </article>
+          </motion.article>
         ))}
-      </div>
+      </motion.div>
     </Section>
   );
 }
 
+/* ---------- Experience ---------- */
 function Experience() {
   return (
     <Section id="experience" title="Internship experience" intro="Hands-on exposure to Generative AI." alt>
-      <div className="timeline">
-        <div className="timeline-item">
+      <motion.div className="timeline">
+        <motion.div className="timeline-item" whileInView={{ opacity: 1, x: 0 }} initial={{ opacity: 0, x: -30 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6 }}>
           <span className="timeline-dot" aria-hidden="true" />
-          <div className="exp-card">
+          <motion.div className="exp-card" whileTap={{ scale: 0.98 }}>
             <div className="exp-head">
               <div>
                 <h3>{internship.role}</h3>
@@ -391,71 +477,98 @@ function Experience() {
                 <li key={p}>{p}</li>
               ))}
             </ul>
-          </div>
-        </div>
-      </div>
+          </motion.div>
+        </motion.div>
+      </motion.div>
     </Section>
   );
 }
 
+/* ---------- Achievements ---------- */
 function Achievements() {
   const icons = { trophy: <Trophy size={22} />, rocket: <Rocket size={22} /> };
   return (
     <Section id="achievements" title="Achievements" intro="Recognition and collaboration.">
-      <div className="ach-grid">
+      <motion.div className="ach-grid">
         {achievements.map((a) => (
-          <article className="ach-card" key={a.title}>
+          <motion.article
+            className="ach-card"
+            key={a.title}
+            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.1 * achievements.indexOf(a), ease: "easeOut" }}
+            whileHover={{ y: -4 }}
+          >
             <div className="ach-icon">{icons[a.icon]}</div>
             <p className="ach-label">{a.label}</p>
             <h3>{a.title}</h3>
             <p>{a.description}</p>
-          </article>
+          </motion.article>
         ))}
-      </div>
+      </motion.div>
     </Section>
   );
 }
 
+/* ---------- Certifications ---------- */
 function Certifications() {
   return (
     <Section id="certifications" title="Certifications" intro="Continuous learning." alt>
-      <div className="cert-grid">
+      <motion.div className="cert-grid">
         {certifications.map((c) => (
-          <div className="cert-card" key={c.title}>
+          <motion.div
+            className="cert-card"
+            key={c.title}
+            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.1 * certifications.indexOf(c), ease: "easeOut" }}
+            whileHover={{ y: -4 }}
+          >
             <Award size={22} className="cert-icon" />
             <div>
               <h3>{c.title}</h3>
               <p>{c.issuer}</p>
             </div>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </Section>
   );
 }
 
+/* ---------- Education ---------- */
 function Education() {
   return (
     <Section id="education" title="Education" intro="Academic background.">
-      <div className="timeline">
+      <motion.div className="timeline">
         {education.map((e) => (
-          <div className="timeline-item" key={e.degree}>
+          <motion.div
+            className="timeline-item"
+            key={e.degree}
+            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, x: -30 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, delay: 0.12 * education.indexOf(e), ease: "easeOut" }}
+          >
             <span className="timeline-dot" aria-hidden="true" />
-            <div className="edu-card">
+            <motion.div className="edu-card" whileTap={{ scale: 0.98 }}>
               <h3>{e.degree}</h3>
               <p className="edu-school">{e.school}</p>
               <div className="edu-meta">
                 <span>{e.detail}</span>
                 {e.when && <span>{e.when}</span>}
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </Section>
   );
 }
 
+/* ---------- Contact ---------- */
 function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -468,7 +581,7 @@ function Contact() {
   return (
     <Section id="contact" title="Get in touch" intro="Open to software engineering opportunities and conversations." alt>
       <div className="contact-grid">
-        <ul className="contact-list">
+        <motion.ul className="contact-list" whileInView={{ opacity: 1, x: 0 }} initial={{ opacity: 0, x: -20 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6 }}>
           <li>
             <Mail size={18} /> <a href={`mailto:${profile.email}`}>{profile.email}</a>
           </li>
@@ -480,37 +593,38 @@ function Contact() {
           </li>
           <li>
             <LinkedInIcon />
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" whileTap={{ scale: 0.95 }}>
               LinkedIn <ArrowUpRight size={14} />
             </a>
           </li>
           <li>
             <GitHubIcon />
-            <a href={profile.github} target="_blank" rel="noopener noreferrer">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" whileTap={{ scale: 0.95 }}>
               GitHub <ArrowUpRight size={14} />
             </a>
           </li>
-        </ul>
-        <form className="contact-form" onSubmit={onSubmit}>
+        </motion.ul>
+        <motion.form className="contact-form" onSubmit={onSubmit} whileInView={{ opacity: 1, x: 0 }} initial={{ opacity: 0, x: 20 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6, delay: 0.15 }}>
           <label htmlFor="name">Your name</label>
           <input id="name" name="name" type="text" required value={form.name} onChange={onChange} />
           <label htmlFor="email">Your email</label>
           <input id="email" name="email" type="email" required value={form.email} onChange={onChange} />
           <label htmlFor="message">Message</label>
           <textarea id="message" name="message" rows="5" required value={form.message} onChange={onChange} />
-          <button type="submit" className="btn btn-primary">
+          <button type="submit" className="btn btn-primary" whileTap={{ scale: 0.95 }}>
             Compose email
           </button>
           <p className="form-note">This opens your email app with the message pre-filled.</p>
-        </form>
+        </motion.form>
       </div>
     </Section>
   );
 }
 
+/* ---------- Footer ---------- */
 function Footer() {
   return (
-    <footer className="footer">
+    <motion.footer className="footer" whileInView={{ opacity: 1, y: 0 }} initial={{ opacity: 0, y: 20 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.6 }}>
       <div className="container footer-grid">
         <div>
           <p className="footer-name">{profile.name}</p>
@@ -518,19 +632,19 @@ function Footer() {
         </div>
         <nav aria-label="Footer" className="footer-links">
           {nav.map(([id, label]) => (
-            <a key={id} href={`#${id}`}>
+            <a key={id} href={`#${id}`} whileTap={{ scale: 0.95 }}>
               {label}
             </a>
           ))}
         </nav>
         <div className="footer-social">
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" whileTap={{ scale: 0.92 }}>
             <LinkedInIcon />
           </a>
-          <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" whileTap={{ scale: 0.92 }}>
             <GitHubIcon />
           </a>
-          <a href={`mailto:${profile.email}`} aria-label="Email">
+          <a href={`mailto:${profile.email}`} aria-label="Email" whileTap={{ scale: 0.92 }}>
             <Mail size={18} />
           </a>
         </div>
@@ -538,13 +652,14 @@ function Footer() {
       <p className="copyright">
         &copy; {CURRENT_YEAR} {profile.name}. All rights reserved.
       </p>
-    </footer>
+    </motion.footer>
   );
 }
 
 export default function App() {
   return (
     <>
+      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />

@@ -5,25 +5,38 @@
   padding: 0 24px;
 }
 
+/* ---------- Scroll Progress Indicator ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--navy);
+  width: 0%;
+  z-index: 60;
+  border-radius: 0 0 3px 3px;
+}
+
 /* ---------- Navbar ---------- */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(250, 248, 244, 0.94);
-  backdrop-filter: blur(6px);
+  background: rgba(250, 248, 244, 0.96);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid transparent;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.3s;
 }
 .navbar.scrolled {
   border-bottom-color: var(--border);
-  box-shadow: 0 2px 12px rgba(20, 40, 75, 0.05);
+  box-shadow: 0 2px 12px rgba(20, 40, 75, 0.06);
+  background: rgba(250, 248, 244, 0.98);
 }
 .nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 68px;
+  height: 70px;
 }
 .brand {
   display: flex;
@@ -58,7 +71,7 @@
   font-size: 14px;
   font-weight: 500;
   color: var(--muted);
-  padding: 4px 0;
+  padding: 6px 0;
   border-bottom: 2px solid transparent;
   transition: color 0.2s, border-color 0.2s;
 }
@@ -88,7 +101,7 @@
   border-radius: 4px;
   border: 1px solid var(--navy);
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s, transform 0.1s;
 }
 .btn-primary {
   background: var(--navy);
@@ -108,6 +121,10 @@
   padding: 8px 14px;
   font-size: 14px;
 }
+.btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
 
 .tag-row {
   display: flex;
@@ -122,6 +139,7 @@
   padding: 4px 12px;
   border-radius: 3px;
   border: 1px solid #d3dcea;
+  display: inline-block;
 }
 
 /* ---------- Hero ---------- */
@@ -144,6 +162,7 @@
   font-size: clamp(2.5rem, 5.6vw, 4.2rem);
   font-weight: 700;
   margin-bottom: 18px;
+  letter-spacing: -0.02em;
 }
 .hero-typing {
   display: flex;
@@ -158,24 +177,12 @@
   color: var(--blue);
   font-weight: 600;
 }
-.caret {
-  display: inline-block;
-  width: 2px;
-  height: 1.4em;
-  margin-left: 3px;
-  background: var(--navy);
-  animation: blink 1s steps(1) infinite;
-}
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
 .hero-intro {
   max-width: 540px;
   color: var(--muted);
   font-size: 1.05rem;
   margin: 0 0 30px;
+  line-height: 1.7;
 }
 .hero-actions {
   display: flex;
@@ -200,7 +207,7 @@
   border: 1px solid var(--border);
   border-radius: 4px;
   background: var(--surface);
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
 }
 .hero-social a:hover {
   background: var(--navy);
@@ -248,6 +255,7 @@
 .section-head h2 {
   font-size: clamp(1.8rem, 3.6vw, 2.5rem);
   font-weight: 600;
+  letter-spacing: -0.02em;
 }
 .section-head h2::after {
   content: "";
@@ -272,6 +280,7 @@
 .about-text p {
   margin: 0 0 18px;
   font-size: 1.08rem;
+  line-height: 1.75;
 }
 .facts-card {
   background: var(--surface);
@@ -323,6 +332,11 @@
   border-radius: 4px;
   padding: 26px;
   box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(20, 40, 75, 0.08);
 }
 .skill-icon {
   display: grid;
@@ -354,11 +368,11 @@
   border-radius: 4px;
   padding: 32px;
   box-shadow: var(--shadow);
-  transition: box-shadow 0.25s, transform 0.25s;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 .project-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 2px 4px rgba(20, 40, 75, 0.06), 0 14px 32px rgba(20, 40, 75, 0.1);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(20, 40, 75, 0.1);
 }
 .project-card h3 {
   font-size: 1.4rem;
@@ -367,6 +381,7 @@
 .project-desc {
   color: var(--muted);
   margin: 0 0 20px;
+  line-height: 1.6;
 }
 .project-foot {
   margin-top: auto;
@@ -386,6 +401,7 @@
   position: relative;
   padding-left: 22px;
   margin-bottom: 10px;
+  line-height: 1.6;
 }
 .check-list li::before {
   content: "";
@@ -439,6 +455,12 @@
   border-radius: 4px;
   padding: 28px 32px;
   box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.exp-card:hover,
+.edu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(20, 40, 75, 0.08);
 }
 .exp-head {
   display: flex;
@@ -499,6 +521,11 @@
   border-radius: 4px;
   padding: 32px;
   box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ach-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(20, 40, 75, 0.08);
 }
 .ach-icon {
   display: grid;
@@ -540,6 +567,11 @@
   border-radius: 4px;
   padding: 24px;
   box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(20, 40, 75, 0.08);
 }
 .cert-icon {
   color: var(--blue);
@@ -582,6 +614,7 @@
   gap: 4px;
   text-decoration: none;
   border-bottom: 1px solid var(--border);
+  transition: border-bottom-color 0.2s;
 }
 .contact-list a:hover {
   border-bottom-color: var(--navy);
@@ -698,7 +731,7 @@
   .nav-links {
     display: none;
     position: absolute;
-    top: 68px;
+    top: 70px;
     left: 0;
     right: 0;
     flex-direction: column;
@@ -763,128 +796,17 @@
   }
 }
 
-/* ---------- Animations ---------- */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes heroEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-wrapper {
-  display: contents;
-}
-
+/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal.active {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-}
-
-/* Stagger delays for grid items */
-.skill-card:nth-child(1) { transition-delay: 80ms; }
-.skill-card:nth-child(2) { transition-delay: 160ms; }
-.skill-card:nth-child(3) { transition-delay: 240ms; }
-.skill-card:nth-child(4) { transition-delay: 320ms; }
-.skill-card:nth-child(5) { transition-delay: 400ms; }
-.skill-card:nth-child(6) { transition-delay: 480ms; }
-
-.project-card:nth-child(1) { transition-delay: 80ms; }
-.project-card:nth-child(2) { transition-delay: 180ms; }
-
-.ach-card:nth-child(1) { transition-delay: 80ms; }
-.ach-card:nth-child(2) { transition-delay: 180ms; }
-
-.cert-card:nth-child(1) { transition-delay: 80ms; }
-.cert-card:nth-child(2) { transition-delay: 160ms; }
-.cert-card:nth-child(3) { transition-delay: 240ms; }
-
-.timeline-item:nth-child(1) { transition-delay: 80ms; }
-.timeline-item:nth-child(2) { transition-delay: 180ms; }
-.timeline-item:nth-child(3) { transition-delay: 280ms; }
-
-/* Hero entrance */
-.hero {
-  animation: heroEntrance 0.8s ease both;
-}
-
-/* Enhanced card hover lifts */
-.skill-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.skill-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(20, 40, 75, 0.08);
-}
-
-.project-card {
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-.project-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 32px rgba(20, 40, 75, 0.1);
-}
-
-.exp-card,
-.edu-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.exp-card:hover,
-.edu-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(20, 40, 75, 0.08);
-}
-
-.ach-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.ach-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(20, 40, 75, 0.08);
-}
-
-.cert-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.cert-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(20, 40, 75, 0.08);
+  .scroll-progress {
+    display: none;
+  }
 }
